@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head><title>Dulce Antojo · Acceso denegado</title></head>
+<body>
+<section>
+    <div class="text-center py-5">
+        <div style="font-size:4rem">🚫</div>
+        <h2>Acceso denegado</h2>
+        <p class="text-muted">No tienes permisos para ver esta página.</p>
+        <a class="btn btn-dulce" th:href="@{/}">Volver al inicio</a>
+    </div>
+</section>
+</body>
+</html>

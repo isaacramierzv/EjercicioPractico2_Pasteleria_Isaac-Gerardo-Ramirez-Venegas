@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head><title>Dulce Antojo · Inicio</title></head>
+<body>
+<section>
+    <!-- Promoción del mes -->
+    <div class="promo p-4 p-md-5 mb-4 shadow">
+        <div class="row align-items-center">
+            <div class="col-md-8">
+                <span class="badge bg-light text-dark mb-2">⭐ Promoción del mes</span>
+                <h2 class="display-6">Caja de Brownies</h2>
+                <p class="lead mb-3">Seis brownies de chocolate semiamargo, húmedos por dentro y crujientes por fuera.
+                    Perfectos para compartir en casa o regalar en cualquier ocasión.</p>
+                <a class="btn btn-light btn-lg" th:href="@{/postres/catalogo}">Ver el catálogo</a>
+            </div>
+            <div class="col-md-4 text-center d-none d-md-block"><span style="font-size:6rem">🍫</span></div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="tarjeta p-4 h-100">
+                <h3 class="h5">🕗 Horario</h3>
+                <p class="mb-1">Lunes a sábado: 8:00 a. m. – 7:00 p. m.</p>
+                <p class="mb-0">Domingos: 9:00 a. m. – 3:00 p. m.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="tarjeta p-4 h-100">
+                <h3 class="h5">📍 Ubicación</h3>
+                <p class="mb-0">San José, Costa Rica.<br>200 m norte del Parque Central.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="tarjeta p-4 h-100">
+                <h3 class="h5">🎂 Especialidades</h3>
+                <ul class="mb-0">
+                    <li>Tortas para celebraciones</li>
+                    <li>Galletas y brownies</li>
+                    <li>Tartas y cheesecakes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- iframe: mapa de las instalaciones -->
+    <h2 class="h4 titulo-seccion mb-3">Visítanos</h2>
+    <div class="tarjeta p-2 mb-2">
+        <iframe title="Ubicación de la pastelería Dulce Antojo" width="100%" height="320" style="border:0; border-radius:10px"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                src="https://maps.google.com/maps?q=Parque+Central+San+Jose+Costa+Rica&amp;output=embed"></iframe>
+    </div>
+</section>
+</body>
+</html>

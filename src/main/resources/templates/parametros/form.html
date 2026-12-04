@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head><title>Dulce Antojo · Parámetro</title></head>
+<body>
+<section>
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="tarjeta p-4">
+                <h2 class="h3 mb-3" th:text="${esEdicion} ? 'Editar parámetro' : 'Nuevo parámetro'">Parámetro</h2>
+                <form th:action="@{/parametros/guardar}" th:object="${parametro}" method="post">
+                    <input type="hidden" th:field="*{id}">
+                    <div class="mb-3">
+                        <label class="form-label" for="clave">Clave</label>
+                        <input class="form-control" type="text" id="clave" th:field="*{clave}" th:readonly="${esEdicion}"
+                               th:classappend="${#fields.hasErrors('clave')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{clave}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="valor">Valor</label>
+                        <input class="form-control" type="number" step="any" min="0" id="valor" th:field="*{valor}"
+                               th:classappend="${#fields.hasErrors('valor')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{valor}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="descripcion">Descripción</label>
+                        <input class="form-control" type="text" id="descripcion" th:field="*{descripcion}">
+                    </div>
+                    <button type="submit" class="btn btn-dulce">Guardar</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/parametros}">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

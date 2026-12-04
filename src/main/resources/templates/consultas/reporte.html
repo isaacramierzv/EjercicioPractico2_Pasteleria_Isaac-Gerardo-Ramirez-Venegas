@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head><title>Dulce Antojo · Reporte de ventas</title></head>
+<body>
+<section>
+    <h2 class="titulo-seccion mb-4">3. Reporte de ventas por postre</h2>
+    <div class="tarjeta p-4 mb-4">
+        <p class="text-muted">Unidades vendidas y monto total por postre (no incluye pedidos anulados).</p>
+        <form th:action="@{/consultas/reporte}" method="get">
+            <input type="hidden" name="generar" value="1">
+            <button type="submit" class="btn btn-dulce">Generar reporte</button>
+        </form>
+    </div>
+
+    <div class="tarjeta p-3 table-responsive" th:if="${ventas != null}">
+        <table class="table table-hover align-middle mb-0" th:unless="${#lists.isEmpty(ventas)}">
+            <thead><tr><th>Postre</th><th class="text-center">Unidades vendidas</th><th class="text-end">Monto total</th></tr></thead>
+            <tbody>
+                <tr th:each="v : ${ventas}">
+                    <td th:text="${v.nombre}">Postre</td>
+                    <td class="text-center" th:text="${v.unidades}">0</td>
+                    <td class="text-end" th:text="'₡' + ${#numbers.formatDecimal(v.total, 1, 'POINT', 2, 'COMMA')}">₡0</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr class="fw-bold"><td colspan="2" class="text-end">Total vendido</td>
+                    <td class="text-end" th:text="'₡' + ${#numbers.formatDecimal(granTotal, 1, 'POINT', 2, 'COMMA')}">₡0</td></tr>
+            </tfoot>
+        </table>
+        <p class="text-muted mb-0" th:if="${#lists.isEmpty(ventas)}">Todavía no hay ventas registradas.</p>
+    </div>
+</section>
+</body>
+</html>

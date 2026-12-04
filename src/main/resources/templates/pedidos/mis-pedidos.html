@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head><title>Dulce Antojo · Mis pedidos</title></head>
+<body>
+<section>
+    <h2 class="titulo-seccion mb-4">Mis pedidos</h2>
+    <div class="tarjeta p-4 text-center" th:if="${#lists.isEmpty(pedidos)}">
+        <p class="mb-3">Aún no has realizado pedidos.</p>
+        <a class="btn btn-dulce" th:href="@{/postres/catalogo}">Ir al catálogo</a>
+    </div>
+    <div class="tarjeta p-3 table-responsive" th:unless="${#lists.isEmpty(pedidos)}">
+        <table class="table table-hover align-middle mb-0">
+            <thead><tr><th>#</th><th>Fecha</th><th>Estado</th><th class="text-end">Total</th><th></th></tr></thead>
+            <tbody>
+                <tr th:each="p : ${pedidos}">
+                    <td th:text="${p.id}">1</td>
+                    <td th:text="${#temporals.format(p.fecha, 'dd/MM/yyyy HH:mm')}">fecha</td>
+                    <td><span class="badge bg-secondary" th:text="${p.estado}">Activo</span></td>
+                    <td class="text-end" th:text="'₡' + ${#numbers.formatDecimal(p.total, 1, 'POINT', 2, 'COMMA')}">₡0</td>
+                    <td class="text-end"><a class="btn btn-sm btn-outline-dulce" th:href="@{/pedidos/{id}(id=${p.id})}">Ver detalle</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

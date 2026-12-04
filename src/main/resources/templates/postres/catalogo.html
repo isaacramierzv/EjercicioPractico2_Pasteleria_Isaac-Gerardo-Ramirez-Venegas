@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head><title>Dulce Antojo · Catálogo</title></head>
+<body>
+<section>
+    <h2 class="titulo-seccion mb-4">Nuestro catálogo</h2>
+    <div class="row g-4">
+        <div class="col-sm-6 col-lg-4" th:each="p : ${postres}">
+            <div class="tarjeta tarjeta-postre p-4 h-100 d-flex flex-column">
+                <div class="text-center emoji-postre">🍰</div>
+                <span class="badge bg-warning text-dark align-self-start mb-2" th:text="${p.categoria.nombre}">Categoría</span>
+                <h3 class="h5" th:text="${p.nombre}">Postre</h3>
+                <p class="text-muted flex-grow-1" th:text="${p.descripcion}">Descripción</p>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="precio" th:text="'₡' + ${#numbers.formatDecimal(p.precio, 1, 'POINT', 2, 'COMMA')}">₡0</span>
+                    <small th:if="${p.existencias > 0}" class="text-success" th:text="${p.existencias} + ' disponibles'">5 disponibles</small>
+                    <small th:unless="${p.existencias > 0}" class="text-danger">Agotado</small>
+                </div>
+
+                <!-- Solo el cliente puede comprar -->
+                <form sec:authorize="hasRole('CLIENTE')" th:if="${p.existencias > 0}"
+                      th:action="@{/carrito/agregar}" method="post" class="d-flex gap-2">
+                    <input type="hidden" name="postreId" th:value="${p.id}">
+                    <input type="number" name="cantidad" value="1" min="1" th:max="${p.existencias}"
+                           class="form-control" style="max-width:90px" aria-label="Cantidad">
+                    <button type="submit" class="btn btn-dulce flex-grow-1">🛒 Agregar</button>
+                </form>
+                <a sec:authorize="!isAuthenticated()" class="btn btn-outline-dulce" th:href="@{/login}">Inicia sesión para comprar</a>
+            </div>
+        </div>
+    </div>
+    <p th:if="${#lists.isEmpty(postres)}" class="text-center text-muted">Aún no hay postres disponibles.</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,70 @@
+:root {
+    --crema: #fff7ef;
+    --rosa: #d6537a;
+    --rosa-claro: #fbe3ea;
+    --chocolate: #4e2a1e;
+    --caramelo: #c98a4b;
+    --texto: #3b2a24;
+}
+
+body {
+    background-color: var(--crema);
+    color: var(--texto);
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main { flex: 1; }
+
+h1, h2, h3, .marca { font-family: Georgia, "Times New Roman", serif; color: var(--chocolate); }
+
+/* Header */
+.encabezado {
+    background: linear-gradient(135deg, var(--rosa-claro), #fff0d9);
+    border-bottom: 3px solid var(--rosa);
+}
+.encabezado .marca { font-size: 2.2rem; margin: 0; }
+.encabezado .lema { color: var(--caramelo); margin: 0; font-style: italic; }
+
+/* Navbar */
+.barra { background-color: var(--chocolate); }
+.barra .nav-link, .barra .navbar-brand { color: #fbe9d7 !important; }
+.barra .nav-link:hover { color: #ffd1de !important; }
+.barra .dropdown-menu { background-color: var(--chocolate); }
+.barra .dropdown-item { color: #fbe9d7; }
+.barra .dropdown-item:hover { background-color: var(--rosa); color: #fff; }
+
+/* Botones y tarjetas */
+.btn-dulce { background-color: var(--rosa); border-color: var(--rosa); color: #fff; }
+.btn-dulce:hover { background-color: #b93f64; border-color: #b93f64; color: #fff; }
+.btn-outline-dulce { border-color: var(--rosa); color: var(--rosa); }
+.btn-outline-dulce:hover { background-color: var(--rosa); color: #fff; }
+
+.tarjeta {
+    background: #fff;
+    border: 1px solid #f0d9c8;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(78, 42, 30, 0.08);
+}
+.tarjeta-postre { transition: transform .15s ease; }
+.tarjeta-postre:hover { transform: translateY(-4px); }
+.precio { color: var(--rosa); font-weight: 700; font-size: 1.25rem; }
+.emoji-postre { font-size: 3.2rem; }
+
+.promo {
+    background: linear-gradient(120deg, var(--rosa), var(--caramelo));
+    color: #fff;
+    border-radius: 18px;
+}
+.promo h2, .promo h3 { color: #fff; }
+
+.table thead { background-color: var(--chocolate); color: #fff; }
+.tabla-dulce th { background-color: var(--chocolate); color: #fff; }
+
+.titulo-seccion { border-left: 6px solid var(--rosa); padding-left: .75rem; }
+
+/* Footer */
+.pie { background-color: var(--chocolate); color: #fbe9d7; font-size: .9rem; }
+.pie a { color: #ffd1de; }

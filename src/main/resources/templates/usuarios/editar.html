@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section})}">
+<head><title>Dulce Antojo · Editar usuario</title></head>
+<body>
+<section>
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="tarjeta p-4">
+                <h2 class="h3 mb-3">Editar usuario</h2>
+                <form th:action="@{/usuarios/{id}/editar(id=${usuario.id})}" th:object="${usuario}" method="post">
+                    <div th:if="${#fields.hasGlobalErrors()}" class="alert alert-danger">
+                        <p class="mb-0" th:each="e : ${#fields.globalErrors()}" th:text="${e}"></p>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="username">Usuario</label>
+                        <input class="form-control" type="text" id="username" th:field="*{username}"
+                               th:classappend="${#fields.hasErrors('username')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{username}"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="nombre">Nombre</label>
+                            <input class="form-control" type="text" id="nombre" th:field="*{nombre}"
+                                   th:classappend="${#fields.hasErrors('nombre')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{nombre}"></div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label" for="apellidos">Apellidos</label>
+                            <input class="form-control" type="text" id="apellidos" th:field="*{apellidos}"
+                                   th:classappend="${#fields.hasErrors('apellidos')} ? 'is-invalid'">
+                            <div class="invalid-feedback" th:errors="*{apellidos}"></div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label" for="email">Correo electrónico</label>
+                        <input class="form-control" type="email" id="email" th:field="*{email}"
+                               th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+                        <div class="invalid-feedback" th:errors="*{email}"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label d-block">Roles</label>
+                        <div class="form-check form-check-inline" th:each="r : ${roles}">
+                            <input class="form-check-input" type="checkbox" th:id="'rol' + ${r.id}" th:field="*{rolIds}" th:value="${r.id}">
+                            <label class="form-check-label" th:for="'rol' + ${r.id}" th:text="${r.nombre}">ROL</label>
+                        </div>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input class="form-check-input" type="checkbox" id="activo" th:field="*{activo}">
+                        <label class="form-check-label" for="activo">Cuenta activa</label>
+                    </div>
+                    <button type="submit" class="btn btn-dulce">Guardar</button>
+                    <a class="btn btn-outline-secondary" th:href="@{/usuarios}">Cancelar</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>
